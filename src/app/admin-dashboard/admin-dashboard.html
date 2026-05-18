@@ -1,0 +1,182 @@
+<div class="container-fluid py-4">
+  
+  <!-- SECTION 1 : STATISTIQUES (Les cartes colorées) -->
+  <div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-primary shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Étudiants</div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalStudents }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-success shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Entreprises</div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalCompanies }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-info shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Offres de Stage</div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalOffers }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-warning shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Candidatures</div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.totalApplications }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 : NAVIGATION ET CONTENU -->
+  <div class="card shadow mb-4">
+    <!-- Header avec Onglets -->
+    <div class="card-header bg-white py-3">
+      <ul class="nav nav-pills card-header-pills">
+        <li class="nav-item">
+          <button class="nav-link" [class.active]="activeTab === 'validation'" (click)="switchTab('validation')">
+            En attente <span class="badge badge-danger ml-1" *ngIf="pendingCompanies.length > 0">{{ pendingCompanies.length }}</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" [class.active]="activeTab === 'users'" (click)="switchTab('users')">Utilisateurs</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" [class.active]="activeTab === 'offers'" (click)="switchTab('offers')">Offres</button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Corps du Dashboard -->
+    <div class="card-body" [ngSwitch]="activeTab">
+      
+      <!-- Indicateur de chargement -->
+      <div *ngIf="loading" class="text-center p-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2 text-muted">Mise à jour des données...</p>
+      </div>
+
+      <ng-container *ngIf="!loading">
+        
+        <!-- ONGLET : VALIDATION -->
+        <div *ngSwitchCase="'validation'">
+          <h6 class="m-0 font-weight-bold text-primary mb-3">Entreprises à vérifier</h6>
+          <div *ngIf="pendingCompanies.length === 0" class="alert alert-light text-center">
+            Aucune demande en attente.
+          </div>
+          <div class="table-responsive" *ngIf="pendingCompanies.length > 0">
+            <table class="table table-hover border">
+              <thead class="thead-light">
+                <tr>
+                  <th>Entreprise</th>
+                  <th>Email</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let comp of pendingCompanies">
+                  <td><strong>{{ comp.nomEntreprise }}</strong></td>
+                  <td>{{ comp.email }}</td>
+                  <td>
+                    <button class="btn btn-sm btn-success mr-2" (click)="approveCompany(comp.idUser)">Valider</button>
+                    <button class="btn btn-sm btn-outline-danger" (click)="rejectUser(comp.idUser)">Refuser</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ONGLET : UTILISATEURS -->
+        <div *ngSwitchCase="'users'">
+          <h6 class="m-0 font-weight-bold text-primary mb-3">Liste des comptes actifs</h6>
+          <div class="table-responsive">
+            <table class="table table-hover border">
+              <thead class="thead-light">
+                <tr>
+                  <th>Utilisateur</th>
+                  <th>Rôle</th>
+                  <th>Ville</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of allUsers">
+                  <td>{{ user.nom }} {{ user.prenom }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="user.role === 'STUDENT' ? 'badge-primary' : 'badge-info'">
+                      {{ user.role }}
+                    </span>
+                  </td>
+                  <td>{{ user.ville || '-' }}</td>
+                  <td>
+                    <button class="btn btn-sm btn-danger" (click)="rejectUser(user.idUser)">Bannir</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ONGLET : OFFRES -->
+        <div *ngSwitchCase="'offers'">
+          <h6 class="m-0 font-weight-bold text-primary mb-3">Modération des offres</h6>
+          <div class="table-responsive">
+            <table class="table table-hover border">
+              <thead class="thead-light">
+                <tr>
+                  <th>Titre</th>
+                  <th>Entreprise</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let offer of allOffers">
+                  <td>{{ offer.titre }}</td>
+                  <td>{{ offer.nomEntreprise }}</td>
+                  <td>
+                    <span [class]="offer.status === 'OUVERTE' ? 'text-success' : 'text-warning'">
+                      ● {{ offer.status }}
+                    </span>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-danger" (click)="onDeleteOffer(offer.id)">Supprimer</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </ng-container>
+    </div>
+  </div>
+</div>

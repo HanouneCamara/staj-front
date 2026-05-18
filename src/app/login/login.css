@@ -1,0 +1,15 @@
+.login-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  color: #007bff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+  .login-title {
+    font-size: 2rem;
+  }
+}

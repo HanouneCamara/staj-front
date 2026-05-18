@@ -1,0 +1,72 @@
+<div class="site-wrap" *ngIf="offer">
+
+  <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="custom-breadcrumbs">
+            <a routerLink="/home">Accueil</a> <span class="mx-2 slash">/</span>
+            <span class="text-white"><strong>Détails de l'offre</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="container">
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-8 mb-4 mb-lg-0">
+          <div class="d-flex align-items-center">
+            <div>
+              <h2>{{ offer?.titre }}</h2>
+              <div>
+                <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span>{{ offer?.nomEntreprise }}</span>
+                <span class="m-2"><span class="icon-room mr-2"></span>{{ offer?.ville }}</span>
+                <span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary">{{ offer?.domaine }}</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4">
+          <div class="row">
+            <div class="col-12">
+              <button (click)="postuler()" 
+                class="btn btn-primary border-width-2 d-none d-lg-inline-block"
+                style="background-color: #89ba16; border-color: #89ba16;">
+                <span class="icon-paper-plane mr-2"></span>Postuler maintenant
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="mb-5">
+            <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-align-left mr-3"></span>Description</h3>
+            <p>{{ offer?.description }}</p>
+          </div>
+          <div class="mb-5">
+             <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-calendar mr-3"></span>Date de début</h3>
+             <p>{{ offer?.dateDebut | date:'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="bg-light p-3 border rounded mb-4">
+            <h3 class="text-primary mt-3 h5 pl-3 mb-3">Résumé de l'offre</h3>
+            <ul class="list-unstyled pl-3 mb-0">
+              <li class="mb-2"><strong class="text-black">Ville:</strong> {{ offer?.ville }}</li>
+              <li class="mb-2"><strong class="text-black">Durée:</strong> {{ offer?.dureeMois }} mois</li>
+              <li class="mb-2"><strong class="text-black">Rémunération:</strong> {{ offer?.remuneration }} DT</li>
+              <li class="mb-2"><strong class="text-black">Domaine:</strong> {{ offer?.domaine }}</li>
+              <li class="mb-2"><strong class="text-black">Statut:</strong> {{ offer?.status }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

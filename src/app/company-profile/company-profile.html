@@ -1,0 +1,150 @@
+<div class="site-wrap">
+    
+    <header class="site-navbar mt-3">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="site-logo col-6">
+                    <a routerLink="/"><span class="letter-s">S</span><span class="letter-t">t</span><span class="letter-a">a</span><span class="letter-j">j</span></a>
+                </div>
+                <div class="right-cta-menu text-right d-flex align-items-center col-6">
+                    <div class="ml-auto">
+                        <button (click)="logout()" class="btn btn-primary border-width-2 d-none d-lg-inline-block">
+                            <span class="mr-2 icon-lock_outline"></span>Déconnexion
+                        </button>
+                        
+                        <button (click)="logout()" class="btn btn-primary btn-sm d-inline-block d-lg-none">
+                            <span class="icon-lock_outline"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+  <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');">
+  </section>
+
+  <section class="site-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="profile-card">
+            
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h2>Tableau de Bord Entreprise</h2>
+                <p class="text-muted mb-0">Identifiant : #ENT-{{ company?.idUser }}</p>
+              </div>
+              
+              <span *ngIf="company?.isVerified || company?.verified" class="badge badge-success p-2">
+                <span class="icon-check-circle mr-1"></span> Compte Vérifié
+              </span>
+
+              <div *ngIf="company && !(company?.isVerified || company?.verified)" class="badge-waiting">
+                <span class="icon-refresh mr-2 icon-spin"></span>
+                EN ATTENTE DE VALIDATION
+              </div>
+            </div>
+            <div class="company-info-header">
+              <div class="company-logo">
+                <span class="icon-briefcase"></span>
+              </div>
+              <div class="company-title">
+                <h4 class="mb-1">{{ company.nomEntreprise || 'Nom de l\'entreprise' }}</h4>
+                <p class="text-muted mb-2"><span class="icon-room mr-2"></span>{{ company.ville || 'Ville non renseignée' }}</p>
+                <span class="badge-custom">N° SIRET : {{ company.siret }}</span>
+              </div>
+            </div>
+
+            <div class="row mt-5">
+              <div class="col-md-12">
+                <h5 class="mb-4 text-primary"><span class="icon-info-circle mr-2"></span>Détails de l'établissement</h5>
+                
+                <div class="info-row">
+                  <span class="info-label">Secteur</span>
+                  <span class="info-value">{{ company.domaine }}</span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-label">Adresse Siège</span>
+                  <span class="info-value">{{ company.adresse }}, {{ company.ville }}</span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-label">Contact Ligne</span>
+                  <span class="info-value">{{ company.telephone }}</span>
+                </div>
+
+                <h5 class="mt-5 mb-4 text-primary"><span class="icon-user mr-2"></span>Représentant Légal</h5>
+                <div class="contact-person-section">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <p class="mb-1 text-muted small">NOM ET PRÉNOM</p>
+                      <p class="font-weight-bold mb-0 text-dark">{{ company.prenom }} {{ company.nom }}</p>
+                    </div>
+                    <div class="col-md-6">
+                      <p class="mb-1 text-muted small">EMAIL PROFESSIONNEL</p>
+                      <p class="font-weight-bold mb-0 text-dark">{{ company.email }}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <h5 class="mt-5 mb-4 text-primary"><span class="icon-pie-chart mr-2"></span>Activité sur Staj</h5>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <div class="p-4 bg-white border rounded stat-box border-left-primary">
+                      <h6 class="text-muted uppercase small font-weight-bold">Offres Actives</h6>
+                      <h3 class="mb-0 text-primary">{{ stats.activeOffersCount }}</h3>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <div class="p-4 bg-white border rounded stat-box border-left-success">
+                      <h6 class="text-muted uppercase small font-weight-bold">Candidats à traiter</h6>
+                      <h3 class="mb-0 text-success">{{ stats.pendingCandidatesCount }}</h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="btn-group-profile">
+            <!-- Groupe Publication avec message conditionnel -->
+            <div class="d-inline-block mr-2 mb-3 text-left">
+                <!-- On active le bouton si isVerified OU verified est vrai -->
+                <button class="btn btn-primary" routerLink="/post-offer" 
+                        [disabled]="!(company?.isVerified || company?.verified)">
+                    <span class="icon-plus mr-2"></span> Publier une offre
+                </button>
+                
+                <!-- On affiche le message d'erreur UNIQUEMENT si le compte n'est PAS vérifié -->
+                <div *ngIf="company && !(company?.isVerified || company?.verified)" 
+                    class="text-danger small mt-1" style="max-width: 200px; line-height: 1.2;">
+                    <span class="icon-info-circle"></span> Votre compte doit être validé pour publier des offres.
+                </div>
+            </div>
+            
+            <button class="btn btn-outline-primary mb-3 mr-2" routerLink="/my-offers">
+                <span class="icon-list mr-2"></span> Mes offres
+            </button>
+            
+            <button class="btn btn-outline-primary mb-3 mr-2" routerLink="/received-applications">
+                <span class="icon-users mr-2"></span> Candidatures
+            </button>
+
+            <button class="btn btn-primary mb-3" routerLink="/edit-profile">
+                <span class="icon-pencil mr-2"></span> Modifier mon profil
+            </button>
+
+            <!-- Zone de danger -->
+            <div class="mt-5 pt-4 border-top w-100">
+              <h5 class="text-danger mb-3">Zone de danger</h5>
+              <button class="btn btn-outline-danger" (click)="confirmDeleteAccount()">
+                <span class="icon-trash mr-2"></span> Supprimer définitivement mon compte
+              </button>
+            </div>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

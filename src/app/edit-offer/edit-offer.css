@@ -1,0 +1,61 @@
+/* Container de la carte */
+.card {
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 30px !important;
+}
+
+/* Style des labels */
+label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+/* Customisation des champs Input, Textarea et Select */
+.form-control {
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    background-color: #fcfcfc;
+}
+
+/* Effet au focus (le fameux vert MSI) */
+.form-control:focus {
+    border-color: #89ba16;
+    box-shadow: 0 0 0 0.2rem rgba(137, 186, 22, 0.15);
+    background-color: #fff;
+    outline: none;
+}
+
+/* Boutons */
+.btn {
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-success {
+    background-color: #89ba16 !important;
+    border-color: #89ba16 !important;
+}
+
+.btn-success:hover {
+    background-color: #76a112 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(137, 186, 22, 0.2);
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f8f9fa;
+    color: #6c757d;
+}
+
+/* Espacement des groupes */
+.form-group {
+    margin-bottom: 1.5rem;
+}

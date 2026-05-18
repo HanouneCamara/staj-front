@@ -1,0 +1,107 @@
+<div class="site-wrap">
+  <header class="site-navbar mt-3">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="site-logo col-6"><a routerLink="/"><span class="letter-s">S</span><span class="letter-t">t</span><span class="letter-a">a</span><span class="letter-j">j</span></a></div>
+        
+      </div>
+    </div>
+  </header>
+
+  <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-7">
+          <h1 class="text-white font-weight-bold">Mes candidatures</h1>
+          <div class="custom-breadcrumbs">
+            <a routerLink="/">Accueil</a> <span class="mx-2 slash">/</span>
+            <a routerLink="/student-profile">Profil</a> <span class="mx-2 slash">/</span>
+            <span class="text-white"><strong>Mes candidatures</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          
+          <div class="stats-container">
+            <div class="stat-card">
+              <div class="stat-number">{{ stats.total }}</div>
+              <div class="stat-label">Candidatures</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">{{ stats.pending }}</div>
+              <div class="stat-label">En attente</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">{{ stats.accepted }}</div>
+              <div class="stat-label">Acceptées</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">{{ stats.rejected }}</div>
+              <div class="stat-label">Rejetées</div>
+            </div>
+          </div>
+
+          <div class="filters">
+            <h6 class="mb-3">Filtrer par statut:</h6>
+            <button class="filter-btn" [class.active]="currentFilter === 'all'" (click)="applyFilter('all')">Tous</button>
+            <button class="filter-btn" [class.active]="currentFilter === 'pending'" (click)="applyFilter('pending')">En attente</button>
+            <button class="filter-btn" [class.active]="currentFilter === 'accepted'" (click)="applyFilter('accepted')">Acceptées</button>
+            <button class="filter-btn" [class.active]="currentFilter === 'rejected'" (click)="applyFilter('rejected')">Rejetées</button>
+          </div>
+
+          <div class="applications-container">
+            <div *ngIf="loading" class="text-center p-5">
+              <div class="spinner-border text-primary"></div>
+            </div>
+
+            <div *ngIf="!loading && filteredApplications.length === 0" class="empty-state">
+              <div class="empty-state-icon">📋</div>
+              <h5>Aucune candidature</h5>
+              <p>Vous n'avez pas encore de candidatures correspondant à ce critère.</p>
+              <a routerLink="/" class="btn btn-primary mt-3">Consulter les offres</a>
+            </div>
+
+            <div *ngFor="let app of filteredApplications" class="application-card">
+              <div class="application-header">
+                <div class="application-title">
+                  <h5>{{ app.titreOffre }}</h5>
+                  <div class="company-name">
+                    <span class="icon-briefcase"></span> ID Offre: #{{ app.idOffer }}
+                  </div>
+                </div>
+                <span class="status-badge" [ngClass]="getStatutClass(app.statut)">
+                  {{ getStatutLabel(app.statut) }}
+                </span>
+              </div>
+
+              <div class="application-details">
+                <div class="detail-item">
+                  <div class="detail-label">DATE DE CANDIDATURE</div>
+                  <div class="detail-value">{{ app.dateCandidature | date:'dd MMMM yyyy' }}</div>
+                </div>
+              </div>
+
+              <div class="application-actions">
+                <a [routerLink]="['/offer', app.idOffer]" class="btn btn-sm btn-outline-primary btn-sm-custom">
+                  <span class="icon-eye"></span> Voir l'offre
+                </a>
+              </div>
+            </div>
+
+          </div> <div class="text-center mt-4">
+            <button routerLink="/student-profile" class="btn btn-outline-secondary">
+              <span class="icon-arrow-left mr-2"></span>Retour au profil
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

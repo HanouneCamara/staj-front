@@ -1,0 +1,136 @@
+<div class="site-wrap" *ngIf="student">
+  <header class="site-navbar mt-3">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="site-logo col-6">
+          <a routerLink="/"><span class="letter-s">S</span><span class="letter-t">t</span><span class="letter-a">a</span><span class="letter-j">j</span></a>
+        </div>
+
+        <div class="right-cta-menu text-right d-flex align-items-center col-6">
+          <div class="ml-auto">
+            <button (click)="logout()" class="btn btn-primary border-width-2 d-none d-lg-inline-block">
+              <span class="mr-2 icon-lock_outline"></span>Déconnexion
+            </button>
+            
+            <button (click)="logout()" class="btn btn-primary btn-sm d-inline-block d-lg-none">
+              <span class="icon-lock_outline"></span>
+            </button>
+          </div>
+          
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');">
+    <div class="container">
+      <div class="row">
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="profile-card">
+            
+            <div class="profile-header">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h2>Bonjour, {{ student.prenom }} !</h2>
+                  <p class="text-muted mb-0">Voici un récapitulatif de vos informations de profil.</p>
+                </div>
+                <div class="d-none d-md-block">
+                   <span class="icon-user-circle-o h1 text-primary"></span>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="info-section-title">Informations Personnelles</h5>
+            
+            <div class="info-row">
+              <span class="info-label"><span class="icon-envelope mr-2"></span>Email</span>
+              <span class="info-value">{{ student.email }}</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label"><span class="icon-person mr-2"></span>Nom complet</span>
+              <span class="info-value">{{ student.prenom }} {{ student.nom }}</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label"><span class="icon-phone mr-2"></span>Téléphone</span>
+              <span class="info-value">{{ student.telephone || 'Non renseigné' }}</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label"><span class="icon-room mr-2"></span>Ville</span>
+              <span class="info-value">{{ student.ville || 'Non renseignée' }}</span>
+            </div>
+              <div class="info-row">
+                <span class="info-label"><span class="icon-home mr-2"></span>Adresse</span>
+                <span class="info-value">{{ student.adresse || 'Non renseignée' }}</span>
+              </div>
+              
+
+            <h5 class="info-section-title">Parcours Académique</h5>
+
+            <div class="info-row">
+              <span class="info-label"><span class="icon-graduation-cap mr-2"></span>Niveau d'étude</span>
+              <span class="info-value">
+                <span class="badge-custom">{{ student.niveauEtude }}</span>
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label"><span class="icon-book mr-2"></span>Spécialité</span>
+              <span class="info-value">{{ student.specialite }}</span>
+            </div>
+
+            <h5 class="info-section-title">Curriculum Vitae</h5>
+            <div class="cv-section" *ngIf="student.cvUrl; else noCv">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <p class="mb-0 font-weight-bold"><span class="icon-file-pdf-o mr-2 text-danger"></span>{{ student.cvUrl }}</p>
+                  <small class="text-muted">Document officiel pour vos candidatures</small>
+                </div>
+                <div>
+                  <a [href]="'http://localhost:8080/uploads/' + student.cvUrl" target="_blank" class="btn btn-sm btn-primary">
+                    <span class="icon-eye mr-1"></span> Voir
+                  </a>
+                </div>
+              </div>
+            </div>
+            <ng-template #noCv>
+              <div class="empty-state">
+                <span class="icon-warning d-block h4"></span>
+                Aucun CV n'a été déposé sur votre compte.
+              </div>
+            </ng-template>
+
+            <div class="btn-group-profile">
+              <button class="btn btn-success px-4" routerLink="/recommendation">
+                <span class="icon-magic mr-2"></span> Offres suggérées
+              </button>
+              <button class="btn btn-primary" routerLink="/edit-profile">
+                <span class="icon-pencil mr-2"></span> Modifier mon profil
+              </button>
+              <button class="btn btn-outline-primary px-4" routerLink="/student-candidatures"><span class="icon-briefcase mr-2"></span>Mes candidatures</button>
+              <button class="btn btn-outline-secondary px-4" routerLink="/"><span class="icon-search mr-2"></span>Chercher des stages</button>
+            </div>
+            <div class="mt-5 pt-4 border-top">
+              <h5 class="text-danger mb-3">Zone de danger</h5>
+              <button class="btn btn-outline-danger" (click)="confirmDeleteAccount()">
+                <span class="icon-trash mr-2"></span> Supprimer définitivement mon compte
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

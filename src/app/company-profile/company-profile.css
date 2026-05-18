@@ -1,0 +1,149 @@
+/* Card principale */
+.profile-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    padding: 40px;
+    margin-bottom: 30px;
+    border: 1px solid #eee;
+}
+
+.profile-header {
+    border-bottom: 2px solid #f8f9fa;
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+}
+
+.profile-header h2 {
+    color: #222;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* Header Entreprise spécifique */
+.company-info-header {
+    display: flex;
+    align-items: center;
+    background: #fcfcfc;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.company-logo {
+    width: 80px;
+    height: 80px;
+    background: #89ba16; /* Vert Staj */
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 25px;
+    font-size: 35px;
+    box-shadow: 0 4px 15px rgba(137, 186, 22, 0.3);
+}
+
+.company-title h4 {
+    font-weight: 700;
+    color: #333;
+}
+
+/* Lignes d'information */
+.info-row {
+    display: flex;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #888;
+    flex: 0 0 220px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    color: #333;
+    font-weight: 500;
+    flex: 1;
+}
+
+/* Badges et Sections */
+.badge-custom {
+    display: inline-block;
+    background: #e9ecef;
+    color: #495057;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.contact-person-section {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px 0;
+    border: 1px dashed #ddd;
+}
+
+/* Stats Dashboard */
+.stat-box {
+    transition: all 0.3s ease;
+    cursor: default;
+    border-radius: 8px;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.stat-box h3 {
+    font-weight: 700;
+    color: #222;
+}
+
+/* Boutons */
+.btn-group-profile {
+    margin-top: 35px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-group-profile .btn {
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.btn-group-profile .icon-pencil, 
+.btn-group-profile .icon-plus {
+    margin-right: 8px;
+}
+/* Style personnalisé pour le statut en attente */
+.badge-waiting {
+    background-color: #fff3cd; /* Fond orange très clair */
+    color: #856404;            /* Texte marron/orange foncé pour le contraste */
+    border: 1px solid #ffeeba;
+    padding: 8px 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.icon-spin {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}

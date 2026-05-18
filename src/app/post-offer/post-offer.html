@@ -1,0 +1,75 @@
+<div class="site-wrap">
+  <section class="site-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          
+          <div *ngIf="successMessage" class="alert alert-success border-0 shadow-sm mb-4">
+            <i class="icon-check_circle mr-2"></i> {{ successMessage }}
+          </div>
+
+          <div *ngIf="errorMessage" class="alert alert-danger border-0 shadow-sm mb-4">
+            <i class="icon-exclamation-triangle mr-2"></i> {{ errorMessage }}
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-header mb-4">
+              <h3 class="text-black">Publier une nouvelle offre de stage</h3>
+            </div>
+
+            <form (ngSubmit)="onSubmit()" #offerForm="ngForm">
+              
+              <div class="form-group">
+                <label class="text-black font-weight-bold">Titre du stage</label>
+                <input type="text" name="titre" [(ngModel)]="offerData.titre" class="form-control" placeholder="ex: Développeur Fullstack Angular/Spring" required>
+              </div>
+
+              <div class="row form-group">
+                <div class="col-md-6">
+                  <label class="text-black font-weight-bold">Domaine</label>
+                  <input type="text" name="domaine" [(ngModel)]="offerData.domaine" class="form-control" placeholder="ex: Informatique" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="text-black font-weight-bold">Ville</label>
+                  <input type="text" name="ville" [(ngModel)]="offerData.ville" class="form-control" placeholder="ex: Tunis" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="text-black font-weight-bold">Description du poste</label>
+                <textarea name="description" [(ngModel)]="offerData.description" class="form-control" rows="5" placeholder="Détaillez les missions et les technologies..." required></textarea>
+              </div>
+
+              <div class="row form-group">
+                <div class="col-md-4">
+                  <label class="text-black font-weight-bold">Date de début</label>
+                  <input type="date" name="dateDebut" [(ngModel)]="offerData.dateDebut" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="text-black font-weight-bold">Durée (mois)</label>
+                  <input type="number" name="dureeMois" [(ngModel)]="offerData.dureeMois" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="text-black font-weight-bold">Rémunération (DT)</label>
+                  <input type="number" name="remuneration" [(ngModel)]="offerData.remuneration" class="form-control" >
+                </div>
+              </div>
+
+              <div class="form-group mt-5 d-flex justify-content-between align-items-center">
+                <button type="submit" class="btn btn-primary px-5 py-2 shadow-sm" [disabled]="!offerForm.form.valid || isSubmitting">
+                    <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm mr-2"></span>
+                    {{ isSubmitting ? 'Envoi...' : "Publier l'offre" }}
+                </button>
+
+                <button type="button" class="btn btn-outline-success px-4 py-2 text-muted" (click)="goBack()" style="color: #89ba16; border-color: #89ba16;">
+                    Annuler
+                </button>
+               </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

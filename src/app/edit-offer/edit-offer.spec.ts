@@ -1,0 +1,22 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { EditOffer } from './edit-offer';
+
+describe('EditOffer', () => {
+  let component: EditOffer;
+  let fixture: ComponentFixture<EditOffer>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [EditOffer],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(EditOffer);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

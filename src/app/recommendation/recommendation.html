@@ -1,0 +1,58 @@
+<div class="site-wrap">
+  <section class="site-section">
+    <div class="container">
+      <div class="row mb-5 justify-content-center">
+        <div class="col-md-7 text-center">
+          <h2 class="section-title mb-2">Suggéré pour votre profil 🎯</h2>
+          <p class="text-muted">Basé sur votre spécialité et vos compétences</p>
+        </div>
+      </div>
+
+      <div *ngIf="loading" class="text-center p-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+
+      <ul class="job-listings mb-5" *ngIf="!loading">
+        <li *ngFor="let offer of offers" 
+            [routerLink]="['/offer', offer.id]" 
+            class="job-card animate__animated animate__fadeInUp">
+            
+            <div class="job-logo mr-4 d-none d-md-flex">
+              <span class="icon-briefcase"></span>
+            </div>
+
+            <div class="job-listing-about d-sm-flex w-100 justify-content-between align-items-center">
+                <div class="job-listing-position mb-3 mb-sm-0">
+                    <h2 class="mb-1">{{ offer.titre }}</h2>
+                    <div class="company-info">
+                      <span class="icon-building-o mr-1"></span>
+                      <strong class="text-secondary">{{ offer.company?.nomEntreprise || offer.nomEntreprise }}</strong>
+                    </div>
+                </div>
+
+                <div class="job-listing-location mb-3 mb-sm-0">
+                    <span class="icon-room mr-2 text-primary"></span> {{ offer.ville }}
+                </div>
+
+                <div class="job-listing-meta">
+                    <span class="badge badge-custom-domain">{{ offer.domaine }}</span>
+                    <span class="badge badge-custom-duration">
+                      <span class="icon-clock-o mr-1"></span>{{ offer.dureeMois }} mois
+                    </span>
+                </div>
+                
+                <div class="job-action ml-md-4">
+                  <button class="btn btn-primary btn-sm rounded">Détails</button>
+                </div>
+            </div>
+        </li>
+      </ul>
+
+      <div *ngIf="!loading && offers.length === 0" class="text-center p-5">
+        <span class="icon-sentiment_dissatisfied d-block mb-3" style="font-size: 3rem; color: #ccc;"></span>
+        <p>Nous n'avons pas encore de suggestions spécifiques pour votre profil.</p>
+      </div>
+      
+    </div>
+  </section>
+</div>

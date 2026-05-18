@@ -1,0 +1,71 @@
+.jobs-container {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.job-card {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 25px;
+    transition: background 0.2s ease;
+}
+
+.job-card:hover { background: #f8f9fa; }
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.job-title { color: #89ba16; font-weight: 700; margin: 0; }
+
+.job-status {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.job-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.filter-btn {
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 8px 16px;
+    background: white;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn.active {
+    background: #89ba16 !important;
+    color: white !important;
+    border-color: #89ba16 !important;
+}
+
+/* Couleurs des badges */
+.status-open { background: #d4edda; color: #155724; }
+.status-closed { background: #f8d7da; color: #721c24; }
+.status-archived { background: #e2e3e5; color: #383d41; }
+
+.custom-breadcrumbs {
+    font-size: 14px;
+}
+.custom-breadcrumbs a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: 0.3s;
+}
+.custom-breadcrumbs a:hover {
+    color: #fff;
+}
+.custom-breadcrumbs .slash {
+    color: rgba(255, 255, 255, 0.3);
+}

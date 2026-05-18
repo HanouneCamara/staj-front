@@ -1,0 +1,59 @@
+/* Réutilisation du style de la Home */
+.job-listings {
+    padding: 0;
+    list-style: none;
+}
+
+.job-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    border-left: 5px solid #89ba16; /* Le vert Staj pour la cohérence */
+}
+
+.job-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    background-color: #f8f9fa;
+}
+
+.job-logo {
+    width: 60px;
+    height: 60px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #89ba16;
+    font-size: 24px;
+}
+
+.job-listing-position h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.badge-custom-domain {
+    background: rgba(137, 186, 22, 0.1);
+    color: #89ba16;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.badge-custom-duration {
+    background: #f1f3f5;
+    color: #495057;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}

@@ -1,0 +1,110 @@
+/* Conteneur principal */
+.container-fluid {
+    background-color: #f8f9fc;
+    min-height: 100vh;
+}
+
+/* Style des Cartes de Statistiques */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Bordures colorées personnalisées pour les stats */
+.border-left-primary { border-left: 0.25rem solid #4e73df !important; }
+.border-left-success { border-left: 0.25rem solid #1cc88a !important; }
+.border-left-info    { border-left: 0.25rem solid #36b9cc !important; }
+.border-left-warning { border-left: 0.25rem solid #f6c23e !important; }
+
+/* Onglets (Nav-pills) */
+.nav-pills .nav-link {
+    border-radius: 0;
+    color: #5a5c69; /* Gris foncé */
+    font-weight: 600;
+    margin-right: 20px;
+    padding: 10px 5px;
+    background: transparent !important;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-pills .nav-link.active {
+    color: #2e2f37; /* Presque noir */
+    border-bottom: 3px solid #2e2f37; /* Soulignement sombre au lieu du fond bleu */
+    box-shadow: none !important;
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+    color: #2e2f37;
+    border-bottom: 3px solid #dddfeb;
+}
+
+
+.nav-link .badge-danger {
+    background-color: #e74a3b;
+    font-size: 0.7rem;
+    vertical-align: top;
+    margin-left: 5px;
+}
+
+/* Tableaux */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 8px; /* Espacement entre les lignes */
+}
+
+.table thead th {
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05rem;
+    color: #b7b9cc;
+}
+
+.table tbody tr {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: background-color 0.2s;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f3f9;
+}
+
+.table td {
+    vertical-align: middle !important;
+    border-top: 1px solid #e3e6f0;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.table td:first-child { 
+    border-left: 1px solid #e3e6f0;
+    border-top-left-radius: 8px; 
+    border-bottom-left-radius: 8px; 
+}
+
+.table td:last-child { 
+    border-right: 1px solid #e3e6f0;
+    border-top-right-radius: 8px; 
+    border-bottom-right-radius: 8px; 
+}
+
+/* Badges */
+.badge {
+    padding: 0.5em 0.8em;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Boutons */
+.btn-sm {
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    font-weight: 500;
+}

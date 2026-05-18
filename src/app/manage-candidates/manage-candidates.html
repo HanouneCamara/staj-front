@@ -1,0 +1,87 @@
+<div class="site-wrap">
+  <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-7">
+          <h1 class="text-white font-weight-bold">Candidatures Reçues</h1>
+          <div class="custom-breadcrumbs">
+            <a routerLink="/">Accueil</a> <span class="mx-2 slash">/</span>
+            <a routerLink="/company-profile">Profil</a> <span class="mx-2 slash">/</span>
+            <span class="text-white"><strong>Candidatures</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section applications-page">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          
+          <div class="filters">
+            <button class="filter-btn" [class.active]="currentFilter === 'ALL'" (click)="setFilter('ALL')">Toutes</button>
+            <button class="filter-btn" [class.active]="currentFilter === 'EN_ATTENTE'" (click)="setFilter('EN_ATTENTE')">En attente</button>
+            <button class="filter-btn" [class.active]="currentFilter === 'ACCEPTEE'" (click)="setFilter('ACCEPTEE')">Acceptées</button>
+            <button class="filter-btn" [class.active]="currentFilter === 'REFUSEE'" (click)="setFilter('REFUSEE')">Rejetées</button>
+          </div>
+
+          <div *ngIf="loading" class="text-center p-5">
+            <div class="spinner-border text-primary" role="status"></div>
+          </div>
+
+          <div *ngIf="!loading">
+            <div *ngFor="let app of filteredCandidats" class="application-card animate__animated animate__fadeIn">
+              <div class="application-header">
+                <div>
+                  <div class="text-uppercase tracking-wider small text-muted mb-1" style="letter-spacing: 0.5px;">
+                    <span class="icon-briefcase mr-1"></span> {{ app.titreOffre }}
+                  </div>
+                  
+                  <h4 class="text-primary font-weight-bold mb-2">{{ app.nomCompletStudent }}</h4>
+                  
+                  <span class="status-badge" [ngClass]="getStatutClass(app.statut)">
+                    {{ getStatusLabel(app.statut) }}
+                  </span>
+                </div>
+
+                <div class="text-right">
+                  <span class="badge badge-light border text-secondary px-3 py-2">
+                    {{ app.specialite || 'Étudiant' }}
+                  </span>
+                </div>
+              </div>
+              
+              <div class="application-meta">
+                <span><span class="icon-calendar mr-2"></span>Postulé le : {{ app.dateCandidature | date:'dd MMMM yyyy' }}</span>
+                <span *ngIf="app.cvUrl"><span class="icon-attachment mr-2"></span>CV disponible</span>
+              </div>
+              
+              <div class="application-actions">
+                <button class="btn btn-sm btn-outline-primary" (click)="voirCV(app.cvUrl)">
+                  <span class="icon-eye mr-1"></span> Voir le CV
+                </button>
+                
+                <ng-container *ngIf="app.statut === 'EN_ATTENTE'">
+                  <button class="btn btn-sm btn-primary" (click)="traitementCandidature(app.id, 'ACCEPTEE')">
+                    Accepter
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="traitementCandidature(app.id, 'REFUSEE')">
+                    Refuser
+                  </button>
+                </ng-container>
+              </div>
+            </div>
+
+            <div *ngIf="filteredCandidats.length === 0" class="empty-state">
+              <span class="icon-sentiment_dissatisfied d-block mb-3" style="font-size: 3rem;"></span>
+              <h4>Aucune candidature trouvée</h4>
+              <p>Il n'y a pas de candidatures correspondant au filtre "{{ getStatusLabel(currentFilter) }}".</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,82 @@
+<div class="site-wrap">
+  <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-7">
+          <h1 class="text-white font-weight-bold">Mes Offres</h1>
+          <div class="custom-breadcrumbs">
+            <a routerLink="/home">Accueil</a> <span class="mx-2 slash">/</span>
+            <a routerLink="/company-profile">Mon Profil</a> <span class="mx-2 slash">/</span>
+            <span class="text-white"><strong>Mes Offres</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          
+          <div class="header-section mb-4 d-flex justify-content-between align-items-center">
+            <div>
+              <h1>Mes Offres</h1>
+              <p class="text-muted">Gérez vos annonces et consultez leur statut.</p>
+            </div>
+            <a routerLink="/post-offer" class="btn btn-success" style="background-color: #89ba16; border-color: #89ba16;">
+              <span class="icon-add mr-2"></span>Publier une offre
+            </a>
+          </div>
+
+          <div class="filter-row mb-4">
+            <button class="filter-btn" [class.active]="currentFilter === 'all'" (click)="setFilter('all')">Toutes</button>
+            <button class="filter-btn" [class.active]="currentFilter === 'OUVERTE'" (click)="setFilter('OUVERTE')">Ouvertes</button>
+            <button class="filter-btn" [class.active]="currentFilter === 'CLOTUREE'" (click)="setFilter('CLOTUREE')">Clôturées</button>
+            <button class="filter-btn" [class.active]="currentFilter === 'ARCHIVEE'" (click)="setFilter('ARCHIVEE')">Archivées</button>
+          </div>
+
+          <div class="jobs-container shadow-sm">
+            <div *ngFor="let offer of filteredOffers()" class="job-card">
+              <div class="job-header">
+                <div>
+                  <h3 class="job-title">{{ offer.titre }}</h3>
+                  <p class="job-subtitle">
+                    <span class="icon-room mr-1"></span>{{ offer.ville }} · 
+                    <span class="icon-briefcase mr-1"></span>{{ offer.domaine }}
+                  </p>
+                </div>
+                <span class="job-status" [ngClass]="getStatusClass(offer.status)">
+                  {{ offer.status === 'OUVERTE' ? 'Ouverte' : 
+                     offer.status === 'CLOTUREE' ? 'Clôturée' : 'Archivée' }}
+                </span>
+              </div>
+
+              <div class="job-meta">
+                <div class="meta-item"><span class="icon-calendar mr-1"></span><strong>Début:</strong> {{ offer.dateDebut | date:'dd/MM/yyyy' }}</div>
+                <div class="meta-item"><span class="icon-clock-o mr-1"></span><strong>Durée:</strong> {{ offer.dureeMois }} mois</div>
+                <div class="meta-item"><span class="icon-money mr-1"></span><strong>Rémunération:</strong> {{ offer.remuneration }} DT</div>
+              </div>
+
+              <div class="job-actions mt-3">
+                <button (click)="editOffer(offer.id)" class="btn btn-sm btn-outline-secondary mr-2" routerLink="edit-offer/{{ offer.id }}">
+                  <span class="icon-pencil mr-1"></span>Modifier
+                </button>
+                <button (click)="confirmDelete(offer.id)" class="btn btn-sm btn-outline-danger" routerLink="">
+                  <span class="icon-trash mr-1"></span>Supprimer
+                </button>
+              </div>
+            </div>
+
+            <div *ngIf="filteredOffers().length === 0" class="empty-state">
+              <h4>Aucune offre trouvée</h4>
+              <p>Commencez par créer votre première annonce pour recruter vos futurs stagiaires.</p>
+              <a routerLink="/post-offer" class="btn btn-success mt-3">Publier une offre</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

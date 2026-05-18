@@ -1,0 +1,79 @@
+<div class="site-wrap">
+  <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-7">
+          <h1 class="text-white font-weight-bold">Modifier l'offre</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card shadow-sm p-4">
+            <form (ngSubmit)="onUpdate()">
+              <div class="form-group">
+                <label for="titre">Titre de l'offre</label>
+                <input type="text" id="titre" name="titre" class="form-control" [(ngModel)]="offerData.titre">
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 form-group">
+                  <label for="ville">Ville</label>
+                  <input type="text" id="ville" name="ville" class="form-control" [(ngModel)]="offerData.ville">
+                </div>
+                <div class="col-md-6 form-group">
+                  <label for="domaine">Domaine</label>
+                  <input type="text" id="domaine" name="domaine" class="form-control" [(ngModel)]="offerData.domaine">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" class="form-control" rows="5" [(ngModel)]="offerData.description"></textarea>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 col-lg-3 form-group">
+                  <label>Rémunération (DT)</label>
+                  <div class="input-group">
+                      <input type="number" name="remuneration" class="form-control" [(ngModel)]="offerData.remuneration">
+                  </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 form-group">
+                  <label>Date de début</label>
+                  <input type="date" name="dateDebut" class="form-control" [(ngModel)]="offerData.dateDebut" required>
+                </div>
+
+                <div class="col-md-6 col-lg-3 form-group">
+                  <label>Durée (mois)</label>
+                  <input type="number" name="dureeMois" class="form-control" [(ngModel)]="offerData.dureeMois">
+                </div>
+
+                <div class="col-md-6 col-lg-3 form-group">
+                  <label>Statut</label>
+                  <select name="status" class="form-control" [(ngModel)]="offerData.status">
+                      <option value="OUVERTE">Ouverte</option>
+                      <option value="CLOTUREE">Clôturée</option>
+                      <option value="ARCHIVEE">Archivée</option>
+                  </select>
+                </div>
+            </div>
+
+              <div class="text-right mt-4">
+                <button type="button" routerLink="/my-offers" class="btn btn-outline-secondary mr-2">Annuler</button>
+                <button type="submit" class="btn btn-success" style="background-color: #89ba16; border-color: #89ba16;">
+                  Enregistrer les modifications
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

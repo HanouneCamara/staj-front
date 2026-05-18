@@ -1,0 +1,178 @@
+<div class="site-wrap">
+
+  <div class="site-mobile-menu site-navbar-target">
+    <div class="site-mobile-menu-header">
+      <div class="site-mobile-menu-close mt-3">
+        <span class="icon-close2 js-menu-toggle"></span>
+      </div>
+    </div>
+    <div class="site-mobile-menu-body"></div>
+  </div>
+
+  <header class="site-navbar mt-3">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="site-logo col-6">
+          <a routerLink="/"><span class="letter-s">S</span><span class="letter-t">t</span><span class="letter-a">a</span><span class="letter-j">j</span></a>
+        </div>
+        <div class="right-cta-menu text-right d-flex align-items-center col-6">
+          <div class="ml-auto">
+            <nav class="mx-auto site-navigation">
+              <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+                <li class="d-lg-none"><a href="/login"><span class="mr-2 icon-lock_outline"></span>Log In</a></li>
+              </ul>
+            </nav>
+            <div class="dropdown d-none d-lg-inline-block">
+              <a routerLink="/login" class="btn btn-primary border-width-2 nav-login-button">
+                <span class="mr-2 icon-lock_outline"></span>Log In
+              </a>
+            </div>
+          </div>
+          <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-7">
+          <h1 class="text-white font-weight-bold">Sign Up</h1>
+          <div class="custom-breadcrumbs">
+            <a routerLink="/">Home</a> <span class="mx-2 slash">/</span>
+            <span class="text-white"><strong>Sign Up</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 mb-5">
+          <h2 class="mb-4">Créer un compte</h2>
+
+          <div class="mb-4">
+            <button type="button" 
+                    class="btn btn-outline-primary mr-2" 
+                    [class.active]="registerData.role === 'STUDENT'"
+                    (click)="registerData.role = 'STUDENT'">Étudiant</button>
+            <button type="button" 
+                    class="btn btn-outline-primary" 
+                    [class.active]="registerData.role === 'COMPANY'"
+                    (click)="registerData.role = 'COMPANY'">Entreprise</button>
+          </div>
+
+          <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+          <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+          <form (ngSubmit)="onRegister()" class="p-4 border rounded">
+            
+            <div class="row form-group">
+              <div class="col-md-12">
+                <label class="text-black">Email</label>
+                <input type="email" name="email" [(ngModel)]="registerData.email" class="form-control" placeholder="Adresse email" required>
+              </div>
+            </div>
+            <div class="row form-group">
+              <div class="col-md-12">
+                <label class="text-black">Mot de passe</label>
+                <input type="password" name="password" [(ngModel)]="registerData.password" class="form-control" placeholder="Mot de passe" required>
+              </div>
+            </div>
+
+            <div class="row form-group">
+              <div class="col-md-6 mb-3 mb-md-0">
+                <label class="text-black">Prénom</label>
+                <input type="text" name="prenom" [(ngModel)]="registerData.prenom" class="form-control" placeholder="Prénom" required>
+              </div>
+              <div class="col-md-6">
+                <label class="text-black">Nom</label>
+                <input type="text" name="nom" [(ngModel)]="registerData.nom" class="form-control" placeholder="Nom" required>
+              </div>
+            </div>
+
+            <div class="row form-group">
+              <div class="col-md-6 mb-3 mb-md-0">
+                <label class="text-black">Ville</label>
+                <input type="text" name="ville" [(ngModel)]="registerData.ville" class="form-control" placeholder="Ville" required>
+              </div>
+              <div class="col-md-6">
+                <label class="text-black">Téléphone</label>
+                <input type="tel" name="telephone" [(ngModel)]="registerData.telephone" class="form-control" placeholder="Téléphone" required>
+              </div>
+            </div>
+
+            <div class="row form-group">
+              <div class="col-md-12">
+                <label class="text-black">Adresse</label>
+                <input type="text" name="adresse" [(ngModel)]="registerData.adresse" class="form-control" placeholder="Adresse complète" required>
+              </div>
+            </div>
+
+            <div *ngIf="registerData.role === 'STUDENT'">
+              <div class="row form-group">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <label class="text-black">Niveau d'étude</label>
+                  <select name="niveauEtude" [(ngModel)]="registerData.niveauEtude" class="form-control">
+                    <option value="BAC">BAC</option>
+                    <option value="BAC_PLUS_1">BAC+1</option>
+                    <option value="BAC_PLUS_2">BAC+2</option>
+                    <option value="BAC_PLUS_3">BAC+3</option>
+                    <option value="BAC_PLUS_4">BAC+4</option>
+                    <option value="BAC_PLUS_5">BAC+5</option>
+                    <option value="DOCTORAT">DOCTORAT</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="text-black">Spécialité</label>
+                  <input type="text" name="specialite" [(ngModel)]="registerData.specialite" class="form-control" placeholder="Ex: Génie Logiciel">
+                </div>
+              </div>
+              <div class="row form-group mb-4">
+                <div class="col-md-12">
+                  <label class="text-black">Curriculum Vitae (CV)</label>
+                  <input type="file" (change)="onFileSelected($event)" class="form-control" accept=".pdf">
+                  <small class="text-muted">Format accepté: PDF uniquement</small>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="registerData.role === 'COMPANY'">
+              <div class="row form-group">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <label class="text-black">Nom de l'entreprise</label>
+                  <input type="text" name="nomEntreprise" [(ngModel)]="registerData.nomEntreprise" class="form-control" placeholder="Nom de l'entreprise" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="text-black">Domaine</label>
+                  <input type="text" name="domaine" [(ngModel)]="registerData.domaine" class="form-control" placeholder="Ex: Informatique" required>
+                </div>
+              </div>
+              <div class="row form-group mb-4">
+                <div class="col-md-12">
+                  <label class="text-black">SIRET</label>
+                  <input type="text" name="siret" [(ngModel)]="registerData.siret" class="form-control" placeholder="Numéro SIRET" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="row form-group">
+              <div class="col-md-12">
+                <input type="submit" value="S'inscrire" class="btn px-4 btn-primary text-white">
+              </div>
+            </div>
+
+            <div class="row form-group mt-3">
+              <div class="col-md-12 text-center">
+                <a routerLink="/login" class="text-primary">Déjà un compte ? Se connecter</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

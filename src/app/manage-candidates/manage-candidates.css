@@ -1,0 +1,130 @@
+/* Conteneur principal */
+.applications-page {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+}
+
+/* Style des Filtres */
+.filters {
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.filter-btn {
+    border: 2px solid #e9ecef;
+    background: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    color: #6c757d;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: #89ba16; /* Ton vert Staj */
+    color: white;
+    border-color: #89ba16;
+    box-shadow: 0 4px 15px rgba(137, 186, 22, 0.3);
+}
+
+/* Carte de Candidature */
+.application-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #dee2e6;
+    transition: transform 0.3s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Entête de la carte */
+.application-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.application-header h4 {
+    color: #89ba16;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+}
+
+/* Badges de Statut */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.status-pending { background: #fff3cd; color: #856404; border-left-color: #ffeeba; }
+.status-accepted { background: #d4edda; color: #155724; }
+.status-rejected { background: #f8d7da; color: #721c24; }
+
+/* Bordures latérales selon le statut */
+.application-card.status-accepted { border-left-color: #28a745; }
+.application-card.status-rejected { border-left-color: #dc3545; }
+.application-card.status-pending { border-left-color: #ffc107; }
+
+/* Meta données (Date, etc.) */
+.application-meta {
+    display: flex;
+    gap: 25px;
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f1f1f1;
+    padding-bottom: 15px;
+}
+
+/* Actions */
+.application-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-sm {
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+.application-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Aligne le haut du nom et de la spécialité */
+  margin-bottom: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 12px;
+}
+
+.application-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.application-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* Style pour le sur-titre de l'offre */
+.tracking-wider {
+  font-size: 0.75rem;
+  font-weight: 600;
+}

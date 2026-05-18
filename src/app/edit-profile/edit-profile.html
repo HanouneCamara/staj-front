@@ -1,0 +1,129 @@
+<div class="site-wrap">
+  <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+  </section>
+
+  <section class="site-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          
+          <div *ngIf="isLoading" class="profile-card text-center p-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="sr-only">Chargement...</span>
+            </div>
+            <p class="mt-3 text-muted">Récupération de vos données...</p>
+          </div>
+
+          <div *ngIf="!isLoading" class="profile-card">
+            <div class="profile-header mb-4">
+              <h3 class="mb-0 text-black">Modifier mon Profil</h3>
+            </div>
+
+            <form (ngSubmit)="onUpdate()" #editForm="ngForm">
+              
+              <h5 class="mb-3 text-primary"><span class="icon-user mr-2"></span>Identité</h5>
+              <div class="row form-group">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <label class="text-black font-weight-bold">Prénom</label>
+                  <input type="text" name="prenom" [(ngModel)]="userData.prenom" class="form-control" placeholder="Votre prénom">
+                </div>
+                <div class="col-md-6">
+                  <label class="text-black font-weight-bold">Nom</label>
+                  <input type="text" name="nom" [(ngModel)]="userData.nom" class="form-control" placeholder="Votre nom">
+                </div>
+              </div>
+
+              <h5 class="mt-4 mb-3 text-primary"><span class="icon-phone mr-2"></span>Contact & Localisation</h5>
+              <div class="form-group">
+                <label class="text-black font-weight-bold">Téléphone</label>
+                <input type="text" name="telephone" [(ngModel)]="userData.telephone" class="form-control" placeholder="Ex: +216 ...">
+              </div>
+
+              <div class="row form-group">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <label class="text-black font-weight-bold">Ville</label>
+                  <input type="text" name="ville" [(ngModel)]="userData.ville" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="text-black font-weight-bold">Adresse</label>
+                  <input type="text" name="adresse" [(ngModel)]="userData.adresse" class="form-control">
+                </div>
+              </div>
+
+              <div *ngIf="userData.role === 'STUDENT'" class="mt-4 pt-3 border-top">
+                <h5 class="mb-3 text-primary"><span class="icon-graduation-cap mr-2"></span>Formation</h5>
+                
+                <div class="row form-group">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                    <label class="text-black font-weight-bold">Spécialité / Diplôme</label>
+                    <input type="text" name="specialite" [(ngModel)]="userData.specialite" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                    <label class="text-black font-weight-bold">Niveau d'étude</label>
+                    <select name="niveauEtude" [(ngModel)]="userData.niveauEtude" class="form-control">
+                        <option value="BAC">BAC</option>
+                        <option value="BAC_PLUS_1">BAC+1</option>
+                        <option value="BAC_PLUS_2">BAC+2</option>
+                        <option value="BAC_PLUS_3">BAC+3</option>
+                        <option value="BAC_PLUS_4">BAC+4</option>
+                        <option value="BAC_PLUS_5">BAC+5</option>
+                    </select>
+                    </div>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label class="text-black font-weight-bold">Votre CV (PDF)</label>
+                    <div class="custom-file-upload border p-3 rounded bg-light">
+                    <div *ngIf="userData.cvUrl" class="mb-2">
+                        <span class="badge badge-info">CV actuel : {{ getFileName(userData.cvUrl) }}</span>
+                    </div>
+                    <input type="file" (change)="onFileSelected($event)" accept=".pdf" class="form-control-file">
+                    <small class="text-muted d-block mt-2">Format accepté : PDF uniquement.</small>
+                    </div>
+                </div>
+                </div>
+
+              <div *ngIf="userData.role === 'COMPANY'" class="mt-4 pt-3 border-top">
+                <h5 class="mb-3 text-primary"><span class="icon-briefcase mr-2"></span>Entreprise</h5>
+                <div class="form-group">
+                  <label class="text-black font-weight-bold">Nom de l'Entreprise</label>
+                  <input type="text" name="nomEntreprise" [(ngModel)]="userData.nomEntreprise" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label class="text-black font-weight-bold">Domaine d'activité</label>
+                  <input type="text" name="domaine" [(ngModel)]="userData.domaine" class="form-control">
+                </div>
+              </div>
+              <h5 class="mt-4 mb-3 text-primary"><span class="icon-lock mr-2"></span>Sécurité</h5>
+                <p class="small text-muted">Laissez vide si vous ne souhaitez pas modifier votre mot de passe.</p>
+
+                <div class="row form-group">
+                  <div class="col-md-6 mb-3 mb-md-0">
+                    <label class="text-black font-weight-bold">Nouveau mot de passe</label>
+                    <input type="password" name="password" [(ngModel)]="userData.password" class="form-control" placeholder="********">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="text-black font-weight-bold">Confirmer le mot de passe</label>
+                    <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" class="form-control" placeholder="********">
+                    <small *ngIf="userData.password && confirmPassword && userData.password !== confirmPassword" class="text-danger">
+                      Les mots de passe ne correspondent pas.
+                    </small>
+                  </div>
+                </div>
+
+              <div class="form-group mt-5 btn-group-profile">
+                <button type="submit" class="btn btn-primary px-4 py-2">
+                  <span class="icon-save mr-2"></span>Enregistrer les modifications
+                </button>
+                <button type="button" class="btn btn-outline-secondary px-4 py-2" (click)="goBack()">
+                  Annuler
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
